@@ -1,1 +1,24 @@
 개인용 단어장 프로젝트인 A!VocaDo입니다.
+
+
+Team Name : Avocado
+
+Team Member : **권덕주(backend)**, 김경원(frontend), 전희주(frontend), 오원섭(backend)
+
+- Todo List
+    - Basic
+        1. 로그인
+        2. 단어 및 예문 등록(수정, 삭제 가능)
+        3. 알파벳 순/ 최신 순 정렬, 조회기능
+    - Advanced
+        1. 랜덤 팝업으로 단어 노출
+        2. 품사 태그
+        3. 사용자별 테마 단어장 공유
+        4. pdf 다운로드 기능
+        5. 기사 추천
+        6. 언어선택/테마
+
+    - Nightmare
+        1. chrome plug-in 연동
+
+
