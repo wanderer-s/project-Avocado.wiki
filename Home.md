@@ -1,1 +1,1 @@
-Welcome to the Avocado-AVocaDo wiki!
+개인용 단어장 프로젝트인 A!VocaDo입니다.
