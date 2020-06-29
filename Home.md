@@ -1,9 +1,9 @@
 개인용 단어장 프로젝트인 A!VocaDo입니다.
 
 
-### Team Name : Avocado
+* Team Name : Avocado
 
-### Team Member : **권덕주(backend)**, 김경원(frontend), 전희주(frontend), 오원섭(backend)
+* Team Member : **권덕주(backend)**, 김경원(frontend), 전희주(frontend), 오원섭(backend)
 
 - Todo List
     - Basic
