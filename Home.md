@@ -2,9 +2,11 @@
 
 * 프로젝트 개요
 
-  * Team Name : Avocado
+  * 팀 이름 : Avocado
 
-  * Team Member : **권덕주(backend)**, 김경원(frontend), 전희주(frontend), 오원섭(backend)
+  * 팀 멤버 : **권덕주(backend)**, 김경원(frontend), 전희주(frontend), 오원섭(backend)
+
+  * 프로그램의 전반적인 동작: 
 
 - Todo List
     - Basic
