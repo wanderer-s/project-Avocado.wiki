@@ -28,3 +28,17 @@
         1. chrome plug-in 연동
 
 
+
+* 기술 스택
+
+  * Front-End
+    1. React
+    2. html/css
+
+  * Back-End
+
+    1. node.js
+    2. Express.js (기타 미들웨어들)
+    3. mysql
+    4. Google/Naver login api
+ 
