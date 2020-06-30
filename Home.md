@@ -1,6 +1,6 @@
 개인용 단어장 프로젝트인 A!VocaDo입니다.
 
-* 프로젝트 개요
+*** 프로젝트 개요
 
   * Team Name : Avocado
 
