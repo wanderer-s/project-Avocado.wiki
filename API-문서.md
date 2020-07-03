@@ -184,7 +184,7 @@
 * **body**
   
   **Required**
-    `{'originalWord' : 'apple', 'editWord' : 'banana'}`
+    `{'originalWord' : 'apple', 'editWord' : 'banana'}`  -> 실제로는 word의 id를 통해서 순서나 구별이 가능할듯
    
 
 * **Success Response:**
