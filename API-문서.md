@@ -226,6 +226,82 @@
   * **Code:** 401 <br>
     **Content:** `unvalid user`
 
+---
+**sentence post**
+---
+* **URL**
+
+/words/sentences
+
+* **body**
+  
+  **Required**
+    `{'word' : 'apple', 'sentence' : 'apple1'}`
+   
+
+* **Success Response:**
+
+  * **Code:** 200 <br>
+    **Content:**
+    - `{'userId': 'test, 'userName: 'test', 'data': {'apple': ['apple is an apple', 'apple is not a banana']}}`
+ 
+* **Error Response:**
+
+  * **Code:** 401 <br>
+    **Content** `invalid user`
+
+
+---
+**sentence put**
+---
+* **URL**
+
+/words/sentences
+* **body**
+  
+  **Required**
+    `{'word': 'apple' 'originalSentence' : 'apple1', 'editSentence' : 'apple1'}`  -> 실제로는 sentence id를 통해서 순서나 구별이 가능할듯
+   
+
+* **Success Response:**
+
+  * **Code:** 200 <br>
+    **Content:**
+    - `{'userId': 'test, 'userName: 'test', 'data': {'banana': ['apple is an apple', 'apple is not a banana']}}`
+ 
+* **Error Response:**
+
+  * **Code:** 400 <br>
+    **Content** `already exists apple1`(이미 수정할 문장이 데이터베이스에 존재할 경우) or  `no exists apple1` (원래 문장이 없을 경우) 
+ 
+   OR
+
+  * **Code:** 401 <br>
+    **Content:** `invalid user`
+
+---
+**sentence delete**
+---
+* **URL**
+
+/words
+* **body**
+  
+  **Required**
+    `{'word' : 'banana', 'sentence': 'banana1'}`
+   
+
+* **Success Response:**
+
+  * **Code:** 200 <br>
+    **Content:**
+    - `{'userId': 'test, 'userName: 'test', 'data': {}}`
+ 
+* **Error Response:**
+
+  * **Code:** 401 <br>
+    **Content:** `invalid user`
+
 
 
 
