@@ -3,7 +3,7 @@
 
 * **URL**
 
-  /users
+  /users/signup
 
 * **Method:**
 
@@ -13,19 +13,66 @@
 
    **Required:**
  
-   `id = [integer]`<br>
+   -
 
 
 * **Data Params**
 
   **Required:**
 
-   `loginType = [varchar(50)]`    
+   -
+
+* **body**
+  
+  **Required**
+  
+  - {'userId' : 'input', 'password' : 'input} 
+   
 
 * **Success Response:**
 
   * **Code:** 200 <br>
-    **Content:** `{ id : 00000, loginType: "google", username: "codestates", tokenId: 000000}`
+    **Content:** 
+ 
+* **Error Response:**
+
+  * **Code:** 409 <br>
+    **Content:** `Already exists user`
+
+
+
+
+
+---
+**User sign in**
+----
+
+* **URL**
+
+  /users/signin
+
+* **Method:**
+
+  `POST`
+  
+*  **URL Params**
+
+   **Required:**
+ 
+   None
+* **Data Params**
+
+  None
+
+
+* **body**
+
+ `{loginType: 'google/facebook(둘 중 하나만)', userId: '000000',  tokenId: '000000'}`
+
+* **Success Response:**
+
+  * **Code:** 200 OK<br>
+    **Content:** `{msg : "로그아웃 되었습니다"}
  
 * **Error Response:**
 
@@ -35,7 +82,7 @@
   OR
 
   * **Code:** 401 UNAUTHORIZED <br>
-    **Content:** `{ error : "You are unauthorized to make this request." }`
+    **Content:** `unvalid user`
 
 ---
 **User sign out**
@@ -53,10 +100,13 @@
 
    **Required:**
  
-   `id = [integer]`<br>
+   None
 
 * **Data Params**
 
+  None
+* **body**
+ 
   None
 
 * **Success Response:**
