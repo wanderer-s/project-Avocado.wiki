@@ -1,4 +1,4 @@
-* 원본은 백업해 두었습니다. 혹시 필요해지시면 말씀해주세요 -권덕주-
+* 누락된 부분을 추가하고 전체적으로 정리하는 차원으로 API문서 수정하였습니다 -오원섭
 
 **New user sign up**
 ----
@@ -7,81 +7,88 @@
 
   /users/signup
 
-* **Method:**
+* **Method :**
 
   `POST`
   
 *  **URL Params**
 
-   **Required:**
+   **Required :**
  
    -
 
 
 * **Data Params**
 
-  **Required:**
+  **Required :**
 
    -
 
 * **body**
   
-  **Required**
-  
-  - {'userId' : 'input', 'password' : 'input} 
-   
+  **Required** :
 
+  `{ userId : <integer>, 'password' : <alphanumeric> }`
 * **Success Response:**
 
-  * **Code:** 200 <br>
-    **Content:** 
+  * **Code:** 200
+
+    **Content :** None
  
 * **Error Response:**
 
-  * **Code:** 409 <br>
-    **Content:** `Already exists user`
+  * **Code:** 409
+
+    **Content :** `{ error: "Already exists user" }`
 
 
 ---
-**User sign in**
+User sign in
 ----
+
 
 * **URL**
 
   /users/signin
 
-* **Method:**
+* **Method :**
 
   `POST`
   
 *  **URL Params**
 
-   **Required:**
- 
+   **Required :**
+
    None
 * **Data Params**
 
   None
-
-
 * **body**
+```
+{
+  loginType : google/facebook/custom, 
+  userId : 000000,  
+  tokenId : 000000(social login일때만 입력), 
+  password : customId일때만 입력
+}
+```
+* **Success Response :**
 
- `{loginType: 'google/facebook/custom', userId: '000000',  tokenId: '000000(social login일때만 입력', password: "customId일때만 입력" }`
+  * **Code:** 200 OK
 
-* **Success Response:**
-
-  * **Code:** 200 OK<br>
-    **Content:** `{msg : "로그아웃 되었습니다"}
+    **Content :** `{ msg : "username님 환영합니다" }`
  
-* **Error Response:**
+* **Error Response :**
 
-  * **Code:** 404 NOT FOUND <br>
-    **Content:** `{ error : "User doesn't exist" }`
+  * **Code :** 404 NOT FOUND
+
+    **Content :** `{ error : "User doesn't exist" }`
 
   OR
 
-  * **Code:** 401 UNAUTHORIZED <br>
-    **Content:** `unvalid user`
+  * **Code :** 401 UNAUTHORIZED
+
+    **Content :** `{ error: "invalid user" }`
 
 ---
 **User sign out**
@@ -91,37 +98,40 @@
 
   /users/signout
 
-* **Method:**
+* **Method :**
 
   `POST`
   
 *  **URL Params**
 
-   **Required:**
+   **Required :**
  
    None
 
 * **Data Params**
 
-  None
+   None
 * **body**
  
-  None
+   None
 
-* **Success Response:**
+* **Success Response :**
 
-  * **Code:** 200 OK<br>
-    **Content:** `{msg : "로그아웃 되었습니다"}
+  * **Code :** 200 OK
+
+    **Content :** `{ msg : "로그아웃 되었습니다" }
  
-* **Error Response:**
+* **Error Response :**
 
-  * **Code:** 404 NOT FOUND <br>
-    **Content:** `{ error : "User doesn't exist" }`
+  * **Code :** 404 NOT FOUND
+
+    **Content :** `{ error : "User doesn't exist" }`
 
   OR
 
-  * **Code:** 401 UNAUTHORIZED <br>
-    **Content:** `{ error : "You are unauthorized to make this request." }`
+  * **Code :** 401 UNAUTHORIZED
+
+    **Content :** `{ error : "You are unauthorized to make this request." }`
 
 
 ---
@@ -129,95 +139,152 @@
 ---
 * **URL**
 
-/words
+  /words
+
+* **Method :**
+
+  `GET`
 
 * **body**
-  
-  **Required**
-    None
-   
+
+   None
 
 * **Success Response:**
 
-  * **Code:** 200 <br>
-    **Content:**
-    - `{'userId': 'test, 'userName: 'test', 'data': [{'word': 'apple', 'sentences': ['apple is an apple', 'apple is not a banana']}]}`
+  * **Code :** 200
+
+    **Content :**
+```
+          { userId: "test",
+            userName: "test",
+            data: [
+              { word: "apple",
+                sentences: [
+                       "apple is an apple",
+                       "apple is not a banana"
+                ]
+              }
+            ]
+          }
+```
  
 * **Error Response:**
+  * **Code :** 401
 
-  * **Code:** 401 <br>
-    **Content:** `need user session`
+    **Content :** `{ error: "need user session" }`
 
 ---
 **words post**
 ---
 * **URL**
 
-/words
+  /words
+* **Method :**
 
+  `POST`
 * **body**
   
-  **Required**
-    `{word: 'apple', sentences:['apple is an apple','apple is not a banana']}`
-   
+  **Required :**
+
+  `{ word: <string>, sentences: <string, string> }`
 
 * **Success Response:**
 
-  * **Code:** 200 <br>
-    **Content:**
-    - `{'userId': 'test, 'userName: 'test', 'data': [{word: 'apple', sentences: ['apple is an apple', 'apple is not a banana']}]}`
+  * **Code:** 200
+
+    **Content :**
+```
+         { userId: "test",
+           userName: "test",
+           data: [
+            { word: "apple",
+              sentences: [
+                  "apple is an apple",
+                  "apple is not a banana"
+              ]
+            }
+          ]
+        }
+```
  
 * **Error Response:**
 
+  * **Code:** 401
 
-  * **Code:** 401 <br>
-    **Content:** `invaild user`
+    **Content :** `{ error: "Invalid user" }`
 
 ---
-**words put**
+**words edit**
 ---
 * **URL**
 
-/words
+  /words
+
+* **Method :**
+
+  `POST`
 * **body**
   
   **Required**
-    `{word: “apple”, sentences:['is apple pineapple?','no'] , wordId:0}` 
-   
 
+   `{ word: <string>, sentences:[<string>, <string>], wordId: <integer> }` 
+   
 * **Success Response:**
 
-  * **Code:** 200 <br>
+  * **Code:** 200
+
     **Content:**
-    - `{'userId': 'test, 'userName: 'test', 'data': [{'word': 'apple', 'sentences': ['is apple pineapple?', 'no']}]}`
- 
+```
+         { userId: "test",
+           userName: "test",
+           data: [
+            { word: "apple",
+              sentences: [
+                 "is apple pineapple?",
+                 "no"
+               ]
+             }
+           ]
+         }
+```
 * **Error Response:**
 
-  * **Code:** 401 <br>
-    **Content:** `unvalid user`
+  * **Code:** 401
+
+    **Content:** `{ error: "Invalid user" }`
 
 ---
 **words delete**
----
+----
 * **URL**
+  /words
 
-/words
+* **Method :**
+
 * **body**
   
-  **Required**
-    `{'wordId' : 0}`
+  **Required :**
+
+   `{ wordId : <integer> }`
    
 
-* **Success Response:**
+* **Success Response :**
 
-  * **Code:** 200 <br>
-    **Content:**
-    - `{'userId': 'test, 'userName: 'test', 'data': []`
+  * **Code :** 200
+
+    **Content :**
+```
+          { userId: "test",
+            userName: "test",
+            data: []
+          }
+```
  
-* **Error Response:**
+* **Error Response :**
 
-  * **Code:** 401 <br>
-    **Content:** `invalid user`
+  * **Code :** 401
+
+    **Content :** `{ error : "Invalid user" }`
 
 
 
