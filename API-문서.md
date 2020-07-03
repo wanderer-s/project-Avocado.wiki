@@ -123,8 +123,56 @@
 
 
 ---
-**words get, post, put, delete**
+**words get**
 ---
+
+* **body**
+  
+  **Required**
+    None
+   
+
+* **Success Response:**
+
+  * **Code:** 200 <br>
+    **Content:**
+    - `{'userId': 'test, 'userName: 'test', 'data': {'apple': ['apple is an apple', 'apple is not a banana']}}`
+ 
+* **Error Response:**
+
+  * **Code:** 401 <br>
+    **Content:** `need user session`
+
+---
+**words post**
+---
+
+* **body**
+  
+  **Required**
+    `{'word' : 'apple'}`
+   
+
+* **Success Response:**
+
+  * **Code:** 200 <br>
+    **Content:**
+    - `{'userId': 'test, 'userName: 'test', 'data': {'apple': ['apple is an apple', 'apple is not a banana']}}`
+ 
+* **Error Response:**
+
+  * **Code:** 409 <br>
+    **Content:** `Already exists user`
+
+---
+**words put**
+---
+
+---
+**words delete**
+---
+
+
 
 
 
