@@ -125,6 +125,9 @@
 ---
 **words get**
 ---
+* **URL**
+
+/words
 
 * **body**
   
@@ -146,6 +149,9 @@
 ---
 **words post**
 ---
+* **URL**
+
+/words
 
 * **body**
   
@@ -172,7 +178,9 @@
 ---
 **words put**
 ---
+* **URL**
 
+/words
 * **body**
   
   **Required**
@@ -198,7 +206,9 @@
 ---
 **words delete**
 ---
+* **URL**
 
+/words
 * **body**
   
   **Required**
