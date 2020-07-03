@@ -161,17 +161,60 @@
  
 * **Error Response:**
 
-  * **Code:** 409 <br>
-    **Content:** `Already exists user`
+  * **Code:** 400 <br>
+    **Content** `words already exists`
+  
+   OR
+
+  * **Code:** 401 <br>
+    **Content:** `unvaild user`
 
 ---
 **words put**
 ---
 
+* **body**
+  
+  **Required**
+    `{'originalWord' : 'apple', 'editWord' : 'banana'}`
+   
+
+* **Success Response:**
+
+  * **Code:** 200 <br>
+    **Content:**
+    - `{'userId': 'test, 'userName: 'test', 'data': {'banana': ['apple is an apple', 'apple is not a banana']}}`
+ 
+* **Error Response:**
+
+  * **Code:** 400 <br>
+    **Content** `already exists banana`(이미 수정할 단어가 데이터베이스에 존재할 경우) or  `no exists apple` (원래 단어가 없을 경우)
+ 
+   OR
+
+  * **Code:** 401 <br>
+    **Content:** `unvalid user`
+
 ---
 **words delete**
 ---
 
+* **body**
+  
+  **Required**
+    `{'word' : 'banana'}`
+   
+
+* **Success Response:**
+
+  * **Code:** 200 <br>
+    **Content:**
+    - `{'userId': 'test, 'userName: 'test', 'data': {}`
+ 
+* **Error Response:**
+
+  * **Code:** 401 <br>
+    **Content:** `unvalid user`
 
 
 
