@@ -64,7 +64,7 @@
 
 * **body**
 
- `{loginType: 'google/facebook(둘 중 하나만)', userId: '000000',  tokenId: '000000'}`
+ `{loginType: 'google/facebook/custom', userId: '000000',  tokenId: '000000(social login일때만 입력', password: "customId일때만 입력" }`
 
 * **Success Response:**
 
