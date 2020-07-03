@@ -40,9 +40,6 @@
     **Content:** `Already exists user`
 
 
-
-
-
 ---
 **User sign in**
 ----
@@ -124,6 +121,10 @@
   * **Code:** 401 UNAUTHORIZED <br>
     **Content:** `{ error : "You are unauthorized to make this request." }`
 
+
+---
+**words get, post, put, delete**
+---
 
 
 
