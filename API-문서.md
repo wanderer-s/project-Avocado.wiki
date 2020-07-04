@@ -27,8 +27,8 @@
 * **body**
   
   **Required** :
+  `{ userId : <string>, userName: <string>, password: <string>}`
 
-  `{ userId : <integer>, 'password' : <alphanumeric> }`
 * **Success Response:**
 
   * **Code:** 200
@@ -67,8 +67,8 @@ User sign in
 ```
 {
   loginType : google/facebook/custom, 
-  userId : 000000,  
-  tokenId : 000000(social login일때만 입력), 
+  userId : '000000',  (custom일 경우 email을 그대로 입력)
+  tokenId : '000000'(social login일때만 입력), 
   password : customId일때만 입력
 }
 ```
