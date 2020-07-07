@@ -1,4 +1,4 @@
-* 누락된 부분을 추가하고 전체적으로 정리하는 차원으로 API문서 수정하였습니다 -오원섭
+* 최종!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -오원섭
 
 **New user sign up**
 ----
@@ -157,9 +157,13 @@ User sign in
 ```
           { 
             data: [
-              { word: { 1: "apple", 2: "banana"}, 
+              { word: { 1: "apple"}, 
                 updatedAt: 단어가 수정된 시간,
-                sentences: {7: "apple is an apple", 14: "apple is not a banana"}
+                sentences: {}
+              },
+              { word:  {2: "banana"}, 
+                updatedAt: 단어가 수정된 시간,
+                sentences: {14: "apple is not a banana"}
               }
             ]
           }
@@ -183,7 +187,7 @@ User sign in
   
   **Required :**
 
-  `{word: <string>}`
+  `{word = <string>}`
 
 * **Success Response:**
 
@@ -193,10 +197,13 @@ User sign in
 ```
           { 
             data: [
-               
-              { word: { 1: "apple", 2: "banana"}, 
+              { word: { 1: "apple"}, 
                 updatedAt: 단어가 수정된 시간,
-                sentences: {7: "apple is an apple", 14: "apple is not a banana"}
+                sentences: {}
+              },
+              { word:  {2: "banana"}, 
+                updatedAt: 단어가 수정된 시간,
+                sentences: {14: "apple is not a banana"}
               }
             ]
           }
@@ -222,7 +229,10 @@ User sign in
   
   **Required**
 
-   `{ word: <string>, sentences:[<string>, <string>], wordId: <integer> }` 
+    1. 문장추가 : `{ word: {id=<integer>: word=<string>(apple), sentences: [...sentence=<string>](배열) }` 
+    2. 단어수정 : `{ word: {id=<integer>: word=<string>, sentences: {...id=<integer>:sentence=<string>}`
+    3. 문장수정 : `{ word: {id=<integer>: word=<string>, sentences: {...id=<integer>:sentence=<string>}`
+    4. 단어 & 문장 동시수정 :  `{ word: {id=<integer>: word=<string>, sentences: {...id=<integer>:sentence=<string>}`
    
 * **Success Response:**
 
@@ -230,17 +240,18 @@ User sign in
 
     **Content:**
 ```
-         { userId: "test",
-           userName: "test",
-           data: [
-            { word: "apple",
-              sentences: [
-                 "is apple pineapple?",
-                 "no"
-               ]
-             }
-           ]
-         }
+        { 
+            data: [
+              { word: { 1: "apple"}, 
+                updatedAt: 단어가 수정된 시간,
+                sentences: {}
+              },
+              { word:  {2: "banana"}, 
+                updatedAt: 단어가 수정된 시간,
+                sentences: {14: "apple is not a banana"}
+              }
+            ]
+          }
 ```
 * **Error Response:**
 
@@ -260,18 +271,26 @@ User sign in
   
   **Required :**
 
-   `{ wordId : <integer> }`
+   1.단어삭제 : `{ wordId : <integer> }` __(관련 문장 같이 삭제)__
+   2.문장삭제 : `{ wordId : <integer>, sentenceId: [...<integer>] }`
    
-
 * **Success Response :**
 
   * **Code :** 200
 
     **Content :**
 ```
-          { userId: "test",
-            userName: "test",
-            data: []
+          { 
+            data: [
+              { word: { 1: "apple"}, 
+                updatedAt: 단어가 수정된 시간,
+                sentences: {}
+              },
+              { word:  {2: "banana"}, 
+                updatedAt: 단어가 수정된 시간,
+                sentences: {14: "apple is not a banana"}
+              }
+            ]
           }
 ```
  
