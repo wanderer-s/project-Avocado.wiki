@@ -155,14 +155,11 @@ User sign in
 
     **Content :**
 ```
-          { userId: "test",
-            userName: "test",
+          { 
             data: [
-              { word: "apple",
-                sentences: [
-                       "apple is an apple",
-                       "apple is not a banana"
-                ]
+              { word: { 1: "apple", 2: "banana"}, 
+                updatedAt: 단어가 수정된 시간,
+                sentences: {7: "apple is an apple", 14: "apple is not a banana"}
               }
             ]
           }
@@ -174,7 +171,7 @@ User sign in
     **Content :** `{ error: "need user session" }`
 
 ---
-**words post**
+**Add word**
 ---
 * **URL**
 
@@ -186,7 +183,7 @@ User sign in
   
   **Required :**
 
-  `{ word: <string>, sentences: <string, string> }`
+  `{word: <string>}`
 
 * **Success Response:**
 
@@ -194,17 +191,15 @@ User sign in
 
     **Content :**
 ```
-         { userId: "test",
-           userName: "test",
-           data: [
-            { word: "apple",
-              sentences: [
-                  "apple is an apple",
-                  "apple is not a banana"
-              ]
-            }
-          ]
-        }
+          { 
+            data: [
+               
+              { word: { 1: "apple", 2: "banana"}, 
+                updatedAt: 단어가 수정된 시간,
+                sentences: {7: "apple is an apple", 14: "apple is not a banana"}
+              }
+            ]
+          }
 ```
  
 * **Error Response:**
