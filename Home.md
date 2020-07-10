@@ -34,6 +34,8 @@
   * Front-End
     1. React
     2. html/css
+    3. Bootstrap
+    4. etc...(ex. lodash)
 
   * Back-End
 
