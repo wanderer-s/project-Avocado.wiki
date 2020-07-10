@@ -39,6 +39,6 @@
 
     1. node.js
     2. Express.js (기타 미들웨어들)
-    3. mysql
-    4. Google/Naver login api
+    3. mysql&sequelize
+    4. Google login api
  
